@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="vi" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ăn đêm đỉnh nóc — HANOI AFTER DARK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF3D8B',
+        'on-primary': '#0B0B12',
+        'primary-container': '#65002F',
+        'on-primary-container': '#FFD9E1',
+        'secondary': '#36E7FF',
+        'on-secondary': '#0B0B12',
+        'secondary-container': '#00363D',
+        'on-secondary-container': '#9AF0FF',
+        'tertiary': '#E8FF5A',
+        'on-tertiary': '#0B0B12',
+        'tertiary-container': '#2D3400',
+        'on-tertiary-container': '#E6FD58',
+        'surface': '#0B0B12',
+        'on-surface': '#F5F5F7',
+        'on-surface-variant': '#ACAAB4',
+        'surface-container-low': '#121220',
+        'surface-container': '#17172A',
+        'surface-container-high': '#1F1F38',
+        'surface-container-highest': '#2A2A48',
+        'outline': '#3D3D5C',
+        'outline-variant': '#262640',
+        'error': '#FF5449',
+        'on-error': '#0B0B12',
+        'success': '#36E7FF',
+        'on-success': '#0B0B12',
+        'neon-pink': '#FF3D8B',
+        'neon-cyan': '#36E7FF',
+        'neon-lime': '#E8FF5A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Unbounded"', 'sans-serif'],
+        'headline': ['"Unbounded"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-glow': '200ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-glow': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .neon-text-pink {
+      text-shadow: 0 0 18px rgba(255, 61, 139, 0.75), 0 0 36px rgba(255, 61, 139, 0.35);
+    }
+    .neon-text-cyan {
+      text-shadow: 0 0 16px rgba(54, 231, 255, 0.65), 0 0 32px rgba(54, 231, 255, 0.25);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Sticky Neon Header (Shell Parity) -->
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <!-- Neon Sign Logo (O = Crescent Moon) -->
+      <a href="index.html" class="shrink-0 flex items-center gap-gutter-xs group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
+        <span class="font-display text-title-lg tracking-wider uppercase text-on-surface flex items-center">
+          <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">HAN</span>
+          <svg class="w-5 h-5 mx-0.5 text-tertiary drop-shadow-[0_0_10px_rgba(232,255,90,0.85)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="O">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">I</span>
+          <span data-design-text-token="title-lg" class="ml-1.5 neon-text-pink text-primary">AFTER DARK</span>
+        </span>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav aria-label="Điều hướng chính" class="hidden xl:flex items-center gap-gutter-lg">
+        <a href="index.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Trang chủ</span>
+        </a>
+        <a href="checkin.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Check-in</span>
+        </a>
+        <a href="an-dem.html" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Ăn đêm</span>
+        </a>
+        <a href="chill.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Chill</span>
+        </a>
+        <a href="su-kien.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sự kiện</span>
+        </a>
+      </nav>
+
+      <!-- Search + Auth CTA -->
+      <div class="flex items-center gap-gutter-md flex-1 xl:flex-initial justify-end max-w-md xl:max-w-none">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-56 lg:w-64">
+          <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Tìm kiếm món ăn</span>
+          <span class="material-symbols-outlined absolute left-3.5 text-secondary text-[18px] pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Tối nay đi đâu?" oninput="filterFoodBySearch(this.value)" class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <!-- COMPONENT: button-secondary -->
+        <a href="dang-nhap.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-surface-container border border-secondary text-secondary font-label text-label-lg shadow-[0_0_16px_rgba(54,231,255,0.22)] hover:bg-secondary hover:text-on-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.55)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Đăng nhập / Đăng ký</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Compact Mobile/Tablet Nav Strip -->
+    <div class="xl:hidden border-t border-outline-variant/60 bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-md py-2 flex items-center justify-between gap-gutter-md overflow-x-auto no-scrollbar">
+        <nav aria-label="Điều hướng phụ" class="flex items-center gap-gutter-lg shrink-0">
+          <a href="index.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Trang chủ</span></a>
+          <a href="checkin.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Check-in</span></a>
+          <a href="an-dem.html" class="font-label text-label-lg text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Ăn đêm</span></a>
+          <a href="chill.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Chill</span></a>
+          <a href="su-kien.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Sự kiện</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Compact Food Hero Banner -->
+    <section class="relative min-h-[300px] lg:min-h-[340px] flex items-center overflow-hidden border-b border-outline-variant">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTH1uWs9oYIll8ZluNC5gzulnndj63BMDVCYQe-pMN16PhmTxMh96iE1DvgLsQ6fmi1DHXjXqOTPsMKq14sOHBpdm-XSxMoeYTSzH2CJlfV6w60C_f95AelFsfQetAWNpbGdo6AH_pJGrXDaG9ObzJX1ZQVn35_zYAUGqyXXLKSmKzndGh8Izx5Ax5AV_WevCAIPMG6uaRgYdSJo5XuGGdvhmJtpNSxd7QTJqBsSluG6iRrP5xNlMEsFTo" alt="Phố ẩm thực đêm Hà Nội nhộn nhịp" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/50"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/70 to-transparent"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-gutter-xl">
+        <div class="max-w-3xl flex flex-col items-start gap-gutter-md">
+          <span data-component-id="badge-hashtag" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-4 py-1.5 rounded-full bg-surface-container/90 border border-tertiary/70 text-tertiary font-label text-label-sm uppercase tracking-wider shadow-[0_0_16px_rgba(232,255,90,0.3)]">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-sm">#AnDemHaNoi • Xuyên khuya</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase tracking-tight text-balance">
+            <span data-design-text-token="display-lg" class="neon-text-cyan text-secondary">Ăn đêm đỉnh nóc</span>
+            <span data-design-text-token="display-lg" class="block text-on-surface">cứu đói nửa đêm</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface/90 text-pretty max-w-xl" data-design-text-token="body-lg">
+            Bản đồ ẩm thực đêm Hà Nội chia theo Món mặn, Đồ uống và Món ngọt kèm giá chuẩn, giờ mở cửa và địa chỉ ruột.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Strip -->
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin pt-section">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Lọc nhóm món ăn">
+        <button type="button" data-cat="all" onclick="filterCategory(&#39;all&#39;, this)" class="cat-filter-btn px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_18px_rgba(255,61,139,0.5)] transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Tất cả (10)</span>
+        </button>
+        <button type="button" data-cat="mon-man" onclick="filterCategory(&#39;mon-man&#39;, this)" class="cat-filter-btn px-5 py-2.5 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Món mặn</span>
+        </button>
+        <button type="button" data-cat="do-uong" onclick="filterCategory(&#39;do-uong&#39;, this)" class="cat-filter-btn px-5 py-2.5 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Đồ uống</span>
+        </button>
+        <button type="button" data-cat="mon-ngot" onclick="filterCategory(&#39;mon-ngot&#39;, this)" class="cat-filter-btn px-5 py-2.5 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Món ngọt</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Group 1: Món mặn -->
+    <section data-group="mon-man" class="food-group max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <h2 class="font-headline text-display-lg-mobile md:text-headline-lg text-secondary neon-text-cyan uppercase" data-design-text-token="headline-lg">
+          Món mặn
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+          Chắc bụng, nóng hổi từ tô phở gánh đến cháo sườn sụn giữa đêm lạnh.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <!-- 1. Phở đêm (HOT) -->
+        <article data-name="phở đêm hàng trống" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-primary hover:shadow-[0_0_26px_rgba(255,61,139,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-square w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBW0_RdKNP9-0S1iEGfl0XePCGQdbbNtDEgx2_6eYSwGigseh3ASygVLK1y_za8Ziq7WQiNYujr5UVlXr5VBRgCT6k3L3ABfj5XtXLW9tJ5OkMf24B8fay8HubYI3X2qGm2K59qYRTGWVDL2KoAvWm9z76Fs1YgOEr2KB3MxJSIeIDRpQb0bu9Nod0DWnfsSIrhMWpWVpqLqOdtQKHg_ZQFDBhY4cVdZ58NW9iYgyCgW0MeSmIB2A" alt="Phở đêm Hà Nội nóng hổi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+            <span data-component-id="badge-hot" data-component-type="badge" data-component-variant="status" class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider shadow-[0_0_16px_rgba(255,61,139,0.75)]">
+              <span data-design-text-token="label-sm">HOT</span>
+            </span>
+          </div>
+          <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Phở đêm</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 50.000đ – 70.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">22:00 – 04:00</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Số 12 Hàng Trống, Hoàn Kiếm</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Bánh mì (HOT) -->
+        <article data-name="bánh mì phố huế" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-primary hover:shadow-[0_0_26px_rgba(255,61,139,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-square w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCu7DcxAF_3QnkaUSedqea2TvB1DU_wDf2iRjrnC8Dj4E-CgDuQNH-p7eSjC2UqWEjcqBPJolaYNlPkYCdX5B_BZeQWIRfdkuEH3bz-8lcOFzRscETkORzzzgJODKTBjbMBulXgCfrf4WmUAnYwMxXluZaiOariKCcTV1s_5iWkwf2b7wRCd-qxv1XV6mNBc7M9UyR-T6Tcf3T7H0MLfElVcwe1Pxh6m5IMfE2HwuKbl1JnBPRbdQ" alt="Bánh mì nóng giòn ăn đêm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+            <span data-component-id="badge-hot" data-component-type="badge" data-component-variant="status" class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider shadow-[0_0_16px_rgba(255,61,139,0.75)]">
+              <span data-design-text-token="label-sm">HOT</span>
+            </span>
+          </div>
+          <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bánh mì</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 25.000đ – 40.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">19:00 – 03:00</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Ngã tư Phố Huế – Trần Xuân Soạn</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Nem chua rán -->
+        <article data-name="nem chua rán tạm thương" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-square w-full overflow-hidden bg-surface-container-high">
+            <img src="assets/images/nem-chua.jpg" alt="Nem chua rán giòn rụm ngõ Tạm Thương" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+          </div>
+          <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nem chua rán</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 35.000đ – 60.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">18:00 – 01:30</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Ngõ Tạm Thương, Hàng Gai</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Cháo sườn sụn -->
+        <article data-name="cháo sườn sụn đồng xuân" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-square w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlfH1fpCEopnKspETTtSmQ8ROHw1MBl7FJs_4B3SMf5RdkZcryMTbQWdFK1YtmctyzGDfhWSG4_D4fsvdhzWPhN9H7kKwy1neGlbrk3kvMxpsRbYHmbdhqu-wvyvVfqLf-9K9npxHbhounoPzTv7U79MhAGcJGBLCAjbLPfNS30GvjjaMCLp0W_noxCAwBlBtZHTtChDtmD1FDapJCXxS060Vr8v2ymaoXidaUiRq6Se97wqWCMuP1" alt="Cháo sườn sụn quẩy giòn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+          </div>
+          <div class="p-gutter-md flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cháo sườn sụn</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 30.000đ – 45.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">19:00 – 02:30</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Số 14 Đồng Xuân, Hoàn Kiếm</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Group 2: Đồ uống -->
+    <section data-group="do-uong" class="food-group max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-t border-outline-variant/50">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <h2 class="font-headline text-display-lg-mobile md:text-headline-lg text-secondary neon-text-cyan uppercase" data-design-text-token="headline-lg">
+          Đồ uống
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+          Tỉnh táo hoặc sưởi ấm tay giữa đêm gió lộng với đặc sản đồ uống phố cổ.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- 1. Cà phê trứng (HOT) -->
+        <article data-name="cà phê trứng nguyễn hữu huân" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-primary hover:shadow-[0_0_26px_rgba(255,61,139,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBu8nXYUHaheiXjWx70HHCMPHzPfkeeRt3WWa82yX3YVFihOKru-ZG59zwutjlCainOkXECGnqK4qAEp3qAI12KmCAU4HVqLwGeX5tjr1F0hYYrPcmHO4Tj-WxLF30P6jzYfqxyLmJX9TyEKaoqpePgeSGALQ_8i7ChTu20u4i8TeqdUKEp0L6J950PpPxj6Z9VfEWBg4MasPSFyfLUz2B9PQLtuuGN4BnNQtqRrZ2aJJGXfzW6IpA3H9slEA" alt="Cà phê trứng béo ngậy phố cổ" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+            <span data-component-id="badge-hot" data-component-type="badge" data-component-variant="status" class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider shadow-[0_0_16px_rgba(255,61,139,0.75)]">
+              <span data-design-text-token="label-sm">HOT</span>
+            </span>
+          </div>
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cà phê trứng</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 45.000đ – 65.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">19:00 – 00:30</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Ngõ 39 Nguyễn Hữu Huân</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Trà chanh Nhà Thờ -->
+        <article data-name="trà chanh nhà thờ lớn lý quốc sư" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAacKwQfHmWaxeW1WkhNz_ZupaLZHUVwi3mwDMfPTTf0BMyyBGfl3vAAMXK4l96XX7CuvxeitSATE_KbFXnI8GTJcscrMgdUotO0f2NVyN5vT8SFjXTvyXJr67eGMuqksJXDfsuPSlsVZPpV-_GTDKmx_MLtS7hHaXBMYHV3X7a0f0Xxk8S1NCgyRH1W6aEsnhlTmvukB_oGxqK0y_RJdVnen815xQBTvQTKorGQYi9fZy9d9i-HhQTYQ" alt="Trà chanh vỉa hè Nhà thờ Lớn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+          </div>
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Trà chanh Nhà Thờ</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 15.000đ – 25.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">17:30 – 01:00</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Phố Lý Quốc Sư, Hàng Trống</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Sữa đậu nành nóng -->
+        <article data-name="sữa đậu nành nóng hàng giấy" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-qbhRhkPfTILBPOFkCn8BIGZPhdt3FLbrWOUofXK00iD5Di492HhXYwpkU0Grf1LzgRqREPHyy_bxMoXtO6lvtNblNn0CKwxYIAG3dobvn4yWTj49MbJoKcNnI3E2gv2Utb5nfEPTpkij7TcA_2pwYHA2UG7WGxsgzYofP-TP8BZZAkj4x1KE9XbCbCW85__JRvxgO0kab9AXnyoOL40w2B8p5zLsAwf8jI1dXkC40XYtRtEvVJ29TTWLXQ" alt="Sữa đậu nành nóng đêm khuya" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+          </div>
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sữa đậu nành nóng</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 15.000đ – 20.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">20:00 – 03:00</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Đầu phố Hàng Giấy, Phố Cổ</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Group 3: Món ngọt -->
+    <section data-group="mon-ngot" class="food-group max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-t border-outline-variant/50">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl">
+        <h2 class="font-headline text-display-lg-mobile md:text-headline-lg text-secondary neon-text-cyan uppercase" data-design-text-token="headline-lg">
+          Món ngọt
+        </h2>
+        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+          Chốt hạ buổi đi chơi bằng những món chè mát lạnh hoặc bánh rán mật nóng hổi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- 1. Chè khúc bạch (HOT) -->
+        <article data-name="chè khúc bạch quang trung" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-primary hover:shadow-[0_0_26px_rgba(255,61,139,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPgjWsvgGgQi-2xxI4hjfyU3PNsRdOl7qVV1ZA_kZpKaqByJg-_YKgCn1Yld2udKo2kLOkkKv4qLJqxNcA5ZvEoLVu5li9XW9stUYoBwIxFwgD-vsOZAGRMa5B5IsHLJGjc_aizCKhYSVD-uTc5EagPWPJAJngbAhsL_6YLhIxC9xD6TcD23BALwbsqg9eaTatPQ1wzVXDjcirK01-oq-bkIkJRR5l5XLLHNxVfvCL6KYchJ8Y6HC-Zrybk0U" alt="Chè khúc bạch nhãn hạnh nhân" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+            <span data-component-id="badge-hot" data-component-type="badge" data-component-variant="status" class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider shadow-[0_0_16px_rgba(255,61,139,0.75)]">
+              <span data-design-text-token="label-sm">HOT</span>
+            </span>
+          </div>
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Chè khúc bạch</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 30.000đ – 45.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">18:00 – 23:30</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Số 22 Quang Trung, Hoàn Kiếm</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Tào phớ caramen -->
+        <article data-name="tào phớ caramen hàng bông" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGajYeVSlKmCKi19nEhoRtxhTP8MxBhCjGComKz157JOxxz9iNQrONtuEju9TXlxMNesh6BUa5QZjEsI8fHI4yLwpHxHDDfp5ATyBktdRDtYOeJpDstzmJSdqZOW1cDaD9KmdqXGgm8A7f89S11OvKSjXr7n8PGJRasNkQSHQ9t1pQ5qZBKf5qWFlSgUqmBMUs9MGM6vDlDL5r4WjvIxjo7PuTOAsyMjCMQCvEXzM8vYcTBvhf" alt="Tào phớ caramen trân châu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+          </div>
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Tào phớ caramen</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 20.000đ – 35.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">18:30 – 00:00</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Số 18 Hàng Bông, Hoàn Kiếm</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Bánh rán nóng -->
+        <article data-name="bánh rán nóng ô quan chưởng" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="food-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.28)] transition-colors duration-card-glow ease-card-glow">
+          <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAH5GTfgHcytNdC17F11KuAZTGVU2-i83EfV9KylCTQE7fpj80zTZJHUYb3XjcsuCWucY-wwKkEzWVMNZty7bmWZmbjcNpWeHGb5gP4IE1C5KwvrXaCUdnPgSsYJOHXujLKYQhJcLQ7NWoOtSCfjabzS_Ti9KlKwj5UbEIuUK39ZQgunISDOkEA_Ea3XSIvU_z_vCdFnNuOqTH585SGqVnNqHmsKXhJkp2qCKz9Me5V9NEqoifrKGf" alt="Bánh rán mật nóng giòn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
+          </div>
+          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-sm flex-1">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bánh rán nóng</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">Giá: 15.000đ – 30.000đ</span>
+              <span class="inline-flex items-center gap-1.5 text-on-surface-variant font-body text-body-md tabular-nums">
+                <span class="material-symbols-outlined text-[16px] text-secondary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">19:00 – 01:00</span>
+              </span>
+              <span class="inline-flex items-start gap-1.5 text-on-surface-variant font-body text-body-md">
+                <span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md">Số 1 Hàng Chiếu, Ô Quan Chưởng</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <footer class="bg-surface-container-low border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pb-gutter-xl border-b border-outline-variant/60">
+        <div class="flex flex-col gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-xs">
+            <span class="font-display text-title-lg tracking-wider uppercase flex items-center">
+              <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">HAN</span>
+              <svg class="w-5 h-5 mx-0.5 text-tertiary drop-shadow-[0_0_10px_rgba(232,255,90,0.85)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="O">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">I</span>
+              <span data-design-text-token="title-lg" class="ml-1.5 neon-text-pink text-primary">AFTER DARK</span>
+            </span>
+          </a>
+          <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-md">
+            Cẩm nang đi chơi đêm Hà Nội dành riêng cho Gen Z: từ góc check-in triệu tim, quán ăn đêm ngon nhức nách đến tụ điểm chill hết nấc.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-secondary uppercase" data-design-text-token="title-md">Liên hệ</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Email: hello@hanoiafterdark.vn</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hotline: 024 8888 9999</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Địa chỉ: Phố Hàng Trống, Hoàn Kiếm, Hà Nội</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-secondary uppercase" data-design-text-token="title-md">Theo dõi tụi mình</h3>
+          <div class="flex items-center gap-gutter-md">
+            <a href="#top" aria-label="TikTok Hanoi After Dark" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-primary/70 text-primary shadow-[0_0_16px_rgba(255,61,139,0.35)] hover:bg-primary hover:text-on-primary hover:shadow-[0_0_24px_rgba(255,61,139,0.75)] transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
+              </svg>
+            </a>
+            <a href="#top" aria-label="Instagram Hanoi After Dark" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-secondary/70 text-secondary shadow-[0_0_16px_rgba(54,231,255,0.35)] hover:bg-secondary hover:text-on-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.75)] transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#top" aria-label="Facebook Hanoi After Dark" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-tertiary/70 text-tertiary shadow-[0_0_16px_rgba(232,255,90,0.35)] hover:bg-tertiary hover:text-on-tertiary hover:shadow-[0_0_24px_rgba(232,255,90,0.75)] transition-colors duration-state-change">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant font-body text-body-md">
+        <p data-design-text-token="body-md">© 2026 HANOI AFTER DARK. All rights reserved.</p>
+        <p data-design-text-token="body-md">Made for Hanoi Gen Z Nightlife</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let activeCat = 'all';
+    let searchQuery = '';
+
+    function applyFoodFilters() {
+      document.querySelectorAll('.food-group').forEach((group) => {
+        const groupMatch = activeCat === 'all' || group.dataset.group === activeCat;
+        let visibleInGroup = 0;
+        group.querySelectorAll('.food-card').forEach((card) => {
+          const textMatch = !searchQuery || card.dataset.name.includes(searchQuery.toLowerCase());
+          if (groupMatch && textMatch) {
+            card.hidden = false;
+            visibleInGroup++;
+          } else {
+            card.hidden = true;
+          }
+        });
+        group.hidden = !groupMatch || visibleInGroup === 0;
+      });
+    }
+
+    function filterCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-filter-btn').forEach((b) => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'shadow-[0_0_18px_rgba(255,61,139,0.5)]');
+        b.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+      });
+      btn.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+      btn.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_0_18px_rgba(255,61,139,0.5)]');
+      applyFoodFilters();
+    }
+
+    function filterFoodBySearch(val) {
+      searchQuery = val.trim();
+      applyFoodFilters();
+    }
+  </script>
+
+
+</body></html>

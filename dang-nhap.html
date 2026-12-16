@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="vi" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập / Đăng ký — HANOI AFTER DARK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF3D8B',
+        'on-primary': '#0B0B12',
+        'primary-container': '#65002F',
+        'on-primary-container': '#FFD9E1',
+        'secondary': '#36E7FF',
+        'on-secondary': '#0B0B12',
+        'secondary-container': '#00363D',
+        'on-secondary-container': '#9AF0FF',
+        'tertiary': '#E8FF5A',
+        'on-tertiary': '#0B0B12',
+        'tertiary-container': '#2D3400',
+        'on-tertiary-container': '#E6FD58',
+        'surface': '#0B0B12',
+        'on-surface': '#F5F5F7',
+        'on-surface-variant': '#ACAAB4',
+        'surface-container-low': '#121220',
+        'surface-container': '#17172A',
+        'surface-container-high': '#1F1F38',
+        'surface-container-highest': '#2A2A48',
+        'outline': '#3D3D5C',
+        'outline-variant': '#262640',
+        'error': '#FF5449',
+        'on-error': '#0B0B12',
+        'success': '#36E7FF',
+        'on-success': '#0B0B12',
+        'neon-pink': '#FF3D8B',
+        'neon-cyan': '#36E7FF',
+        'neon-lime': '#E8FF5A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Unbounded"', 'sans-serif'],
+        'headline': ['"Unbounded"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-glow': '200ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-glow': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-glow': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .neon-text-pink {
+      text-shadow: 0 0 18px rgba(255, 61, 139, 0.75), 0 0 36px rgba(255, 61, 139, 0.35);
+    }
+    .neon-text-cyan {
+      text-shadow: 0 0 16px rgba(54, 231, 255, 0.65), 0 0 32px rgba(54, 231, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="relative min-h-[1024px] flex flex-col items-center justify-center px-gutter-md py-section overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Blurred Hanoi Night Background -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUDmtupLcNQnBZHlC7QPM96ktqUHyguJxQK4oxfAfylOdjuBi6zFxu0D5oOFwtwVxR4mNVFxfcc-r38Ct7xcfMXm-bwqLsNEvVviybRABlhnTJhGgl78tHFo3C9NVbeeKdhU3WwD4nGjchD1xCoCA64SKZ6db-1nkcdrU6VOxFyWyxwG8vJTx2Qf9BG8LW7qHPlS4OnYMXbSOF7MGWE5GghaliUdKXJ9a59RrzKdTJ2YjuQv1AmbSv96Un" alt="Hà Nội về đêm mờ ảo" class="absolute inset-0 w-full h-full object-cover object-center blur-md scale-105">
+    <div class="absolute inset-0 bg-surface/80"></div>
+    <div class="pointer-events-none absolute top-1/4 left-1/4 w-80 h-80 rounded-full bg-primary/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-secondary/15 blur-3xl"></div>
+
+    <!-- Back to Home Link -->
+    <div class="relative z-10 w-full max-w-md mb-gutter-md flex items-center justify-between">
+      <a href="index.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Về trang chủ</span>
+      </a>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="relative z-10 w-full max-w-md rounded-xl bg-surface-container/95 border border-secondary/50 p-gutter-xl shadow-[0_0_40px_rgba(54,231,255,0.2)] flex flex-col gap-gutter-lg">
+      <!-- Brand Logo -->
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <a href="index.html" class="inline-flex items-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
+          <span class="font-display text-title-lg tracking-wider uppercase flex items-center">
+            <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">HAN</span>
+            <svg class="w-5 h-5 mx-0.5 text-tertiary drop-shadow-[0_0_10px_rgba(232,255,90,0.85)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="O">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">I</span>
+            <span data-design-text-token="title-lg" class="ml-1.5 neon-text-pink text-primary">AFTER DARK</span>
+          </span>
+        </a>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Lưu tọa độ check-in, kèo ăn đêm và lịch sự kiện cuối tuần của riêng bạn.
+        </p>
+      </div>
+
+      <!-- 2 Tabs: Đăng nhập / Đăng ký -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Chế độ tài khoản">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" onclick="switchAuthTab(&#39;login&#39;)" class="py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_16px_rgba(255,61,139,0.45)] transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Đăng nhập</span>
+        </button>
+        <button id="tab-register" type="button" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;register&#39;)" class="py-2.5 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Đăng ký</span>
+        </button>
+      </div>
+
+      <!-- Login Form Panel -->
+      <form id="panel-login" onsubmit="handleAuthSubmit(event, &#39;Đăng nhập thành công! Chào mừng bạn quay lại.&#39;)" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</span>
+          <input type="email" required placeholder="ban@hanoiafterdark.vn" class="w-full px-gutter-md py-3 rounded-full bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <label for="login-password" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mật khẩu</label>
+            <button type="button" onclick="showToast(&#39;Link khôi phục mật khẩu đã sẵn sàng gửi về email!&#39;)" class="font-label text-label-sm text-secondary hover:underline">
+              <span data-design-text-token="label-sm">Quên mật khẩu?</span>
+            </button>
+          </div>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" required placeholder="Nhập mật khẩu" class="w-full pl-gutter-md pr-12 py-3 rounded-full bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+            <button type="button" onclick="togglePassword(&#39;login-password&#39;, this)" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-4 text-on-surface-variant hover:text-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(255,61,139,0.55)] hover:shadow-[0_0_32px_rgba(255,61,139,0.85)] hover:-translate-y-0.5 transition-transform duration-state-change">
+          <span data-design-text-token="label-lg">Đăng nhập ngay</span>
+        </button>
+      </form>
+
+      <!-- Register Form Panel (hidden on load) -->
+      <form id="panel-register" hidden onsubmit="handleAuthSubmit(event, &#39;Tạo tài khoản thành công! Khám phá Hà Nội về đêm ngay.&#39;)" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tên hiển thị</span>
+          <input type="text" required placeholder="Ví dụ: Linh Cú Đêm" class="w-full px-gutter-md py-3 rounded-full bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</span>
+          <input type="email" required placeholder="ban@hanoiafterdark.vn" class="w-full px-gutter-md py-3 rounded-full bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="register-password" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mật khẩu</label>
+          <div class="relative flex items-center">
+            <input id="register-password" type="password" required placeholder="Tối thiểu 8 ký tự" class="w-full pl-gutter-md pr-12 py-3 rounded-full bg-surface border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+            <button type="button" onclick="togglePassword(&#39;register-password&#39;, this)" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-4 text-on-surface-variant hover:text-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(255,61,139,0.55)] hover:shadow-[0_0_32px_rgba(255,61,139,0.85)] hover:-translate-y-0.5 transition-transform duration-state-change">
+          <span data-design-text-token="label-lg">Đăng ký tài khoản</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="h-px flex-1 bg-outline-variant"></div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hoặc</span>
+        <div class="h-px flex-1 bg-outline-variant"></div>
+      </div>
+
+      <!-- Google Sign-In Button -->
+      <button type="button" onclick="showToast(&#39;Đang kết nối đăng nhập với Google...&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm py-3 px-gutter-lg rounded-full bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:border-secondary hover:shadow-[0_0_20px_rgba(54,231,255,0.3)] transition-colors duration-state-change">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+        </svg>
+        <span data-design-text-token="label-lg">Đăng nhập bằng Google</span>
+      </button>
+    </main>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" role="status" hidden class="fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-full bg-surface-container-highest border border-secondary text-on-surface font-label text-label-lg shadow-[0_0_24px_rgba(54,231,255,0.45)] flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg"></span>
+  </div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 3000);
+    }
+
+    function switchAuthTab(mode) {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const panelLogin = document.getElementById('panel-login');
+      const panelRegister = document.getElementById('panel-register');
+
+      const activeClasses = ['bg-primary', 'text-on-primary', 'shadow-[0_0_16px_rgba(255,61,139,0.45)]'];
+      const inactiveClasses = ['text-on-surface-variant', 'hover:text-on-surface'];
+
+      if (mode === 'login') {
+        panelLogin.hidden = false;
+        panelRegister.hidden = true;
+        tabLogin.setAttribute('aria-selected', 'true');
+        tabRegister.setAttribute('aria-selected', 'false');
+        tabLogin.classList.add(...activeClasses);
+        tabLogin.classList.remove(...inactiveClasses);
+        tabRegister.classList.remove(...activeClasses);
+        tabRegister.classList.add(...inactiveClasses);
+      } else {
+        panelLogin.hidden = true;
+        panelRegister.hidden = false;
+        tabLogin.setAttribute('aria-selected', 'false');
+        tabRegister.setAttribute('aria-selected', 'true');
+        tabRegister.classList.add(...activeClasses);
+        tabRegister.classList.remove(...inactiveClasses);
+        tabLogin.classList.remove(...activeClasses);
+        tabLogin.classList.add(...inactiveClasses);
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function handleAuthSubmit(e, msg) {
+      e.preventDefault();
+      showToast(msg);
+    }
+  </script>
+
+
+</body></html>
