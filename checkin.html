@@ -1,505 +1,422 @@
-<!DOCTYPE html><html lang="vi" class="dark scroll-smooth"><head>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Check-in sống ảo Hà Nội về đêm — HANOI AFTER DARK</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#FF3D8B',
-        'on-primary': '#0B0B12',
-        'primary-container': '#65002F',
-        'on-primary-container': '#FFD9E1',
-        'secondary': '#36E7FF',
-        'on-secondary': '#0B0B12',
-        'secondary-container': '#00363D',
-        'on-secondary-container': '#9AF0FF',
-        'tertiary': '#E8FF5A',
-        'on-tertiary': '#0B0B12',
-        'tertiary-container': '#2D3400',
-        'on-tertiary-container': '#E6FD58',
-        'surface': '#0B0B12',
-        'on-surface': '#F5F5F7',
-        'on-surface-variant': '#ACAAB4',
-        'surface-container-low': '#121220',
-        'surface-container': '#17172A',
-        'surface-container-high': '#1F1F38',
-        'surface-container-highest': '#2A2A48',
-        'outline': '#3D3D5C',
-        'outline-variant': '#262640',
-        'error': '#FF5449',
-        'on-error': '#0B0B12',
-        'success': '#36E7FF',
-        'on-success': '#0B0B12',
-        'neon-pink': '#FF3D8B',
-        'neon-cyan': '#36E7FF',
-        'neon-lime': '#E8FF5A',
-      },
-      borderRadius: {
-        'sm': '8px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '20px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Unbounded"', 'sans-serif'],
-        'headline': ['"Unbounded"', 'sans-serif'],
-        'title': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
-        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
-        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'card-glow': '200ms',
-        'marquee-scroll': '24000ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'card-glow': '0ms',
-        'marquee-scroll': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'card-glow': 'cubic-bezier(0.2, 0, 0, 1)',
-        'marquee-scroll': 'linear',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    .neon-text-pink {
-      text-shadow: 0 0 18px rgba(255, 61, 139, 0.75), 0 0 36px rgba(255, 61, 139, 0.35);
-    }
-    .neon-text-cyan {
-      text-shadow: 0 0 16px rgba(54, 231, 255, 0.65), 0 0 32px rgba(54, 231, 255, 0.25);
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
-
-  <!-- Sticky Neon Header (Shell Parity with Trang chủ) -->
-  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
-    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-      <!-- Neon Sign Logo (O = Crescent Moon) -->
-      <a href="index.html" class="shrink-0 flex items-center gap-gutter-xs group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm">
-        <span class="font-display text-title-lg tracking-wider uppercase text-on-surface flex items-center">
-          <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">HAN</span>
-          <svg class="w-5 h-5 mx-0.5 text-tertiary drop-shadow-[0_0_10px_rgba(232,255,90,0.85)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="O">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">I</span>
-          <span data-design-text-token="title-lg" class="ml-1.5 neon-text-pink text-primary">AFTER DARK</span>
-        </span>
+<body>
+  <!-- Header cố định -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/images/logo.png" alt="HANOI AFTER DARK" class="site-logo">
       </a>
 
-      <!-- Center Navigation -->
-      <nav aria-label="Điều hướng chính" class="hidden xl:flex items-center gap-gutter-lg">
-        <a href="index.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Trang chủ</span>
-        </a>
-        <a href="checkin.html" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Check-in</span>
-        </a>
-        <a href="an-dem.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Ăn đêm</span>
-        </a>
-        <a href="chill.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Chill</span>
-        </a>
-        <a href="su-kien.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Sự kiện</span>
-        </a>
+      <nav aria-label="Điều hướng chính" class="main-nav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="checkin.html" class="nav-link is-active">Check-in</a>
+        <a href="an-dem.html" class="nav-link">Ăn đêm</a>
+        <a href="chill.html" class="nav-link">Chill</a>
+        <a href="su-kien.html" class="nav-link">Sự kiện</a>
       </nav>
 
-      <!-- Search + Auth CTA -->
-      <div class="flex items-center gap-gutter-md flex-1 xl:flex-initial justify-end max-w-md xl:max-w-none">
-        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-56 lg:w-64">
-          <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Tìm kiếm địa điểm</span>
-          <span class="material-symbols-outlined absolute left-3.5 text-secondary text-[18px] pointer-events-none" aria-hidden="true">search</span>
-          <input id="header-search" type="search" placeholder="Tối nay đi đâu?" oninput="filterBySearch(this.value)" class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/40 focus:outline-none transition-colors duration-state-change">
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="sr-only">Tìm kiếm địa điểm</span>
+          <svg class="icon icon-md search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" placeholder="Tối nay đi đâu?" class="search-input">
         </label>
 
-        <!-- COMPONENT: button-secondary -->
-        <a href="dang-nhap.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-surface-container border border-secondary text-secondary font-label text-label-lg shadow-[0_0_16px_rgba(54,231,255,0.22)] hover:bg-secondary hover:text-on-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.55)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <span data-design-text-token="label-lg">Đăng nhập / Đăng ký</span>
-        </a>
+        <a href="dang-nhap.html" class="btn btn-secondary">Đăng nhập / Đăng ký</a>
       </div>
     </div>
 
-    <!-- Compact Mobile/Tablet Nav Strip -->
-    <div class="xl:hidden border-t border-outline-variant/60 bg-surface-container-low">
-      <div class="max-w-7xl mx-auto px-gutter-md py-2 flex items-center justify-between gap-gutter-md overflow-x-auto no-scrollbar">
-        <nav aria-label="Điều hướng phụ" class="flex items-center gap-gutter-lg shrink-0">
-          <a href="index.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Trang chủ</span></a>
-          <a href="checkin.html" class="font-label text-label-lg text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Check-in</span></a>
-          <a href="an-dem.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Ăn đêm</span></a>
-          <a href="chill.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Chill</span></a>
-          <a href="su-kien.html" class="font-label text-label-lg text-on-surface hover:text-secondary whitespace-nowrap"><span data-design-text-token="label-lg">Sự kiện</span></a>
-        </nav>
-      </div>
+    <!-- Thanh điều hướng cho tablet và điện thoại -->
+    <div class="mobile-nav-strip">
+      <nav aria-label="Điều hướng phụ" class="container mobile-nav-inner">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="checkin.html" class="nav-link is-active">Check-in</a>
+        <a href="an-dem.html" class="nav-link">Ăn đêm</a>
+        <a href="chill.html" class="nav-link">Chill</a>
+        <a href="su-kien.html" class="nav-link">Sự kiện</a>
+      </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Compact Hero Banner -->
-    <section class="relative min-h-[300px] lg:min-h-[340px] flex items-center overflow-hidden border-b border-outline-variant">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2oPzcSU1GSUoNFlrzMLw7Iq_ZoLEPQ7NZbR1p39xstE0kZH0EGT14C6yufZZlyFiiovioTbcPKZKiO9R1qzUx5-hKSSdix0xOgaKBCgvesUJh6X_iw81qwqO2ZD2nsTiMPXvDMrodeXX39OuRgdTGkucwSXwPT_C5Pl_HEtRZYYls-5nuj9amRQpws8RjeRd31Pg4ItsQXdwDIG5adcEwgRTopyc2BN_OYcKizxB5uLUEr3ygy1dSf7h-u1jO" alt="Giới trẻ Hà Nội chụp ảnh check-in neon về đêm" class="absolute inset-0 w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/50"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/70 to-transparent"></div>
+    <!-- Hero Banner trang Check-in -->
+    <section class="hero hero-subpage">
+      <img
+        src="assets/images/hero-checkin.png"
+        alt="Giới trẻ Hà Nội chụp ảnh check-in neon về đêm"
+        class="hero-bg"
+      >
+      <div class="hero-scrim-bottom"></div>
+      <div class="hero-scrim-side"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-gutter-xl">
-        <div class="max-w-3xl flex flex-col items-start gap-gutter-md">
-          <span data-component-id="badge-hashtag" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-4 py-1.5 rounded-full bg-surface-container/90 border border-tertiary/70 text-tertiary font-label text-label-sm uppercase tracking-wider shadow-[0_0_16px_rgba(232,255,90,0.3)]">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
-            <span data-design-text-token="label-sm">#CheckinHaNoi</span>
+      <div class="container hero-content-wrap">
+        <div class="hero-content">
+          <span class="badge-hero">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>#CheckinHaNoi</span>
           </span>
 
-          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase tracking-tight text-balance">
-            <span data-design-text-token="display-lg" class="neon-text-cyan text-secondary">Check-in sống ảo</span>
-            <span data-design-text-token="display-lg" class="block text-on-surface">Hà Nội về đêm</span>
+          <h1 class="hero-title-lg">
+            <span class="neon-text-cyan">Check-in sống ảo</span>
+            <span class="hero-title-line">Hà Nội về đêm</span>
           </h1>
 
-          <p class="font-body text-body-lg text-on-surface/90 text-pretty max-w-xl" data-design-text-token="body-lg">
+          <p class="hero-desc">
             Tuyển tập góc chụp triệu like kèm khung giờ lên đèn chuẩn và bí kíp tạo dáng cực chất theo từng quận.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Area Filter Bar + 3-Column Vertical Photo Grid -->
-    <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
-      <!-- Area Filters -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md mb-gutter-xl">
-        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Lọc theo khu vực">
-          <button type="button" data-area="all" onclick="filterArea(&#39;all&#39;, this)" class="area-filter-btn px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-[0_0_18px_rgba(255,61,139,0.5)] transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Tất cả (9)</span>
-          </button>
-          <button type="button" data-area="Hoàn Kiếm" onclick="filterArea(&#39;Hoàn Kiếm&#39;, this)" class="area-filter-btn px-5 py-2.5 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Hoàn Kiếm</span>
-          </button>
-          <button type="button" data-area="Hồ Tây" onclick="filterArea(&#39;Hồ Tây&#39;, this)" class="area-filter-btn px-5 py-2.5 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Hồ Tây</span>
-          </button>
-          <button type="button" data-area="Ba Đình" onclick="filterArea(&#39;Ba Đình&#39;, this)" class="area-filter-btn px-5 py-2.5 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary font-label text-label-lg transition-colors duration-state-change">
-            <span data-design-text-token="label-lg">Ba Đình</span>
-          </button>
+    <!-- Bộ lọc khu vực và lưới 9 địa điểm check-in -->
+    <section class="container section">
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="Lọc theo khu vực">
+          <button type="button" class="filter-btn is-active">Tất cả (9)</button>
+          <button type="button" class="filter-btn">Hoàn Kiếm</button>
+          <button type="button" class="filter-btn">Hồ Tây</button>
+          <button type="button" class="filter-btn">Ba Đình</button>
         </div>
 
-        <p id="result-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
-          Đang hiển thị 9 tọa độ
-        </p>
+        <p class="result-count">Đang hiển thị 9 tọa độ</p>
       </div>
 
-      <!-- 3-Column Vertical Photo Grid -->
-      <div id="checkin-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-        <!-- 1. Cầu Thê Húc (Hoàn Kiếm) -->
-        <article data-area="Hoàn Kiếm" data-name="cầu thê húc hoàn kiếm" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS04PnVJhnqUM_UxuHQ23aXx8tp0IU439FO01ig1JhKOCOdhkso29-yRzI6mQT-yVg5iLN2nsKegvG2CbeTOyCLYV8vntpfe6RCFoWDD806p6spX8CwOAllitZh0tyRIAglJRTwdQA0Xr8YS4b12YJCIurXWLMq1HmCRT3N0sTHym0zogUcoHD_3Q1571Z3LuRMke5ks3yltE0DX8WJwHogeOIJZv5o-HWMead6Wy6f9pdLS5XT70WCNs" alt="Cầu Thê Húc rực đỏ ban đêm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hoàn Kiếm</span>
-            </span>
+      <div class="grid-3">
+        <!-- 1. Cầu Thê Húc -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/cau-the-huc.png"
+              alt="Cầu Thê Húc rực đỏ ban đêm"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hoàn Kiếm</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cầu Thê Húc</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 19:30 – 21:30</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Cầu Thê Húc</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 19:30 – 21:30</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Đứng nghiêng người phía đầu cầu, lấy trọn bóng đèn đỏ phản chiếu xuống mặt hồ.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Cầu Thê Húc&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 2. Nhà thờ Lớn (Hoàn Kiếm) -->
-        <article data-area="Hoàn Kiếm" data-name="nhà thờ lớn hoàn kiếm" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm5jRtwxSYOIuz0fv-LvDjFtDcf2WrtjLx7rCREV9vAT6Mzv1Jbia17ddPBWVcV771onPfK3_XOB3bgF_JfHL2FXlYs2wSgkU7wc6g4KgbZVmN1YDSlh2JWbbSh2IujqYFOonA9Dhvr8OT_rbSa0KXyrTclA1PGEGsVq58MTDrd-wmWNHu8IT_B8I41ORyqgVjiE5i99N0peE5VKmtD9eOJqcuJbkUe0KyZ4ctZ7GZNsM_g0iUlNlAJXw" alt="Nhà thờ Lớn lung linh ánh đèn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hoàn Kiếm</span>
-            </span>
+        <!-- 2. Nhà thờ Lớn -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/nha-tho-lon.png"
+              alt="Nhà thờ Lớn lung linh ánh đèn"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hoàn Kiếm</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nhà thờ Lớn</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 20:00 – 22:30</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Nhà thờ Lớn</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 20:00 – 22:30</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Ngồi góc quán trà chanh đối diện, chụp góc thấp lấy toàn bộ tháp chuông cổ kính.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Nhà thờ Lớn&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 3. Bến Hàn Quốc — Hồ Tây (Hồ Tây) -->
-        <article data-area="Hồ Tây" data-name="bến hàn quốc hồ tây" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="assets/images/ho-tay.jpg" alt="Hồ Tây lộng gió phản chiếu ánh đèn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hồ Tây</span>
-            </span>
+        <!-- 3. Bến Hàn Quốc — Hồ Tây -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/ho-tay.png"
+              alt="Hồ Tây lộng gió phản chiếu ánh đèn"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hồ Tây</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bến Hàn Quốc — Hồ Tây</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 18:30 – 20:30</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Bến Hàn Quốc — Hồ Tây</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 18:30 – 20:30</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Ngồi trên lan can đá quay lưng nhẹ, lấy dải đèn thành phố phản chiếu mặt hồ.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Bến Hàn Quốc — Hồ Tây&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 4. Hoàng Thành Thăng Long (Ba Đình) -->
-        <article data-area="Ba Đình" data-name="hoàng thành thăng long ba đình" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5zdEqR5t-ICpnfbgUyvEu8gyv4kwhS3aQKxYezYxdvFkkb6VCwnyMCdOiexPoKpZLmoe5jz6KSHjZKcLET8kzP34OXwzw02UY8wzaS1LK-NkBP_2dM2DlOmA2OzCJ_VSK3r8aCael6UUC-sQnjUXd2qOjex5PRuL4GD8Guq_YTek_2eu6iZL0ZD2yHimB6CGcLArcF_3cClkHqVGSimZzPvtACNth2R4Xewssdd2nohplSbvIxAveU8ttwaI" alt="Hoàng Thành Thăng Long rực sáng về đêm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Ba Đình</span>
-            </span>
+        <!-- 4. Hoàng Thành Thăng Long -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/hoang-thanh-thang-long.png"
+              alt="Hoàng Thành Thăng Long rực sáng về đêm"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Ba Đình</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Hoàng Thành Thăng Long</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 19:30 – 22:00</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Hoàng Thành Thăng Long</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 19:30 – 22:00</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Đứng chính giữa cổng Đoan Môn khi lên đèn, chụp góc rộng từ dưới lên đầy uy nghi.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Hoàng Thành Thăng Long&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 5. Phố Hàng Mã (Hoàn Kiếm) -->
-        <article data-area="Hoàn Kiếm" data-name="phố hàng mã hoàn kiếm" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="assets/images/hang-ma.jpg" alt="Phố Hàng Mã rực rỡ đèn lồng" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hoàn Kiếm</span>
-            </span>
+        <!-- 5. Phố Hàng Mã -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/pho-hang-ma.png"
+              alt="Phố Hàng Mã rực rỡ đèn lồng"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hoàn Kiếm</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Phố Hàng Mã</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 19:00 – 22:00</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Phố Hàng Mã</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 19:00 – 22:00</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Cầm đèn lồng nhỏ ngang mặt, tận dụng dãy đèn rực rỡ phía sau làm bokeh lung linh.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Phố Hàng Mã&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 6. Đường Thanh Niên (Hồ Tây) -->
-        <article data-area="Hồ Tây" data-name="đường thanh niên hồ tây" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAklCAZ-t6oIWuqi2Kvymbi_2rM02a8pnkAEq7wd7gLeeuhFwphLdayBjvUZDY-mFPobjbGej-1QtSXYCkTOLuYsQ1YG6GG93Y-paXKPRLg4V2m3Hyz7NlNehgh6o9HbOiSaGaRmL1OkFkqZrQlAXqeoO1s0njSfw0fxCs69qURP2gQiUMfOuDUfFhQBwDi4d1TaLukv0YXxll2ZOD7Dchgvj2J1yJBKRPJWZTrI-5-beRF-qQ0rwHtlB7Ris8" alt="Đường Thanh Niên ven Hồ Tây về đêm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hồ Tây</span>
-            </span>
+        <!-- 6. Đường Thanh Niên -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/duong-thanh-nien.png"
+              alt="Đường Thanh Niên ven Hồ Tây về đêm"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hồ Tây</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Đường Thanh Niên</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 19:00 – 21:30</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Đường Thanh Niên</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 19:00 – 21:30</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Chụp góc dọc hàng cây ven hồ với ánh đèn vàng hắt xuống mặt đường tạo chiều sâu.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Đường Thanh Niên&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 7. Nhà hát Lớn (Hoàn Kiếm) -->
-        <article data-area="Hoàn Kiếm" data-name="nhà hát lớn hoàn kiếm" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIMOr3UAyD3k7nvxj6dlQ8gMFEZaHXnl_ZUJv7_9ii4qUVpwQQgyVy3TXlDqdpsDpYQvAT0dv9-xF1HRbSrZOCIxAmBvfieC-JJhjfgWwbLCk-E12jKPLyvTTUU0Ktx9I-aO6RXS0sJRsVxE5tUIiWMZ-vEd2DnN11h6PXBqI4QBcrSdARWAVgcqUKgO8lVx3obeqv_vGhWBEkWBqvX6AJilz9HarJ5ALmIr4o2WYMfyyDSl8w3ZZbvf_qoyY" alt="Nhà hát Lớn Hà Nội chiếu sáng nghệ thuật" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hoàn Kiếm</span>
-            </span>
+        <!-- 7. Nhà hát Lớn -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/nha-hat-lon.png"
+              alt="Nhà hát Lớn Hà Nội chiếu sáng nghệ thuật"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hoàn Kiếm</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nhà hát Lớn</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 20:30 – 23:00</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Nhà hát Lớn</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 20:30 – 23:00</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Sải bước qua vạch sang đường trước sảnh chính theo phong cách street-style.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Nhà hát Lớn&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 8. Cột cờ Hà Nội (Ba Đình) -->
-        <article data-area="Ba Đình" data-name="cột cờ hà nội ba đình" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8Cq9yFVesIl22CA3HG9TF6c7UzyhAoPuJCxIaK8Hs8XHMoIM-2bUGLYrU1gFYZx8HiOZnIbBLT-xkEtzVpHp-_c6IfNHhwqMQO_swLaBOPWyIZOyD_uiaUTKdg0TOZ6b8ZJxCZWrWxl0cRtr5RLWRniSwHVqUmREffwKbKA2e20KEbUYrhSwdktDZcJgRw24f_WA04qkOdbsrjxFsBlgYMWybA7WWnXEWhNxx2DfKNMLPCriDEaAozw" alt="Cột cờ Hà Nội rực sáng trong đêm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Ba Đình</span>
-            </span>
+        <!-- 8. Cột cờ Hà Nội -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/cot-co-ha-noi.png"
+              alt="Cột cờ Hà Nội rực sáng trong đêm"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Ba Đình</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cột cờ Hà Nội</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 20:00 – 22:30</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Cột cờ Hà Nội</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 20:00 – 22:30</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Chụp từ vỉa hè công viên Lênin để lấy trọn tháp gạch cổ rực sáng trong đêm.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Cột cờ Hà Nội&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
         </article>
 
-        <!-- 9. Cầu Long Biên (Hoàn Kiếm) -->
-        <article data-area="Hoàn Kiếm" data-name="cầu long biên hoàn kiếm" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="checkin-card group h-full flex flex-col rounded-xl bg-surface-container border border-outline-variant overflow-hidden hover:border-secondary hover:shadow-[0_0_26px_rgba(54,231,255,0.3)] transition-colors duration-card-glow ease-card-glow">
-          <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container-high">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwiZzNtVgTX3cqqnyVXa0-X-A81Cr0jwjNnKk_QqMJYPyN0k3XK3WZ_DkeWyvq0SsK7w9RIblAYfFGjsmNIQC_rz6cEbwigA7J2jacgDaayI5Pp3qaq1ziGWMXeWEHVIPE5gJT-SqXDeWK_S230Q0leEElWjh7mc3D-WBGv2kKrL5wdPilnxVdTrQdKKku1vYSwENnMaIJgHjkoZ2J78IHvGUnJWIQLUCroCqSaXqUz994pzPOMey1MdmcKA" alt="Cầu Long Biên cổ kính về đêm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-glow">
-            <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/20 to-transparent"></div>
-            <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full bg-surface/85 border border-secondary/60 text-secondary font-label text-label-sm">
-              <span data-design-text-token="label-sm">Hoàn Kiếm</span>
-            </span>
+        <!-- 9. Cầu Long Biên -->
+        <article class="card card-hover-cyan">
+          <div class="card-media ratio-3-4">
+            <img
+              src="assets/images/cau-long-bien.png"
+              alt="Cầu Long Biên cổ kính về đêm"
+              class="card-img"
+            >
+            <div class="card-media-fade"></div>
+            <span class="badge-area">Hoàn Kiếm</span>
           </div>
-          <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md flex-1">
-            <div class="flex flex-col gap-gutter-sm">
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cầu Long Biên</h2>
-              <div class="inline-flex items-center gap-gutter-xs text-tertiary font-label text-label-sm tabular-nums">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
-                <span data-design-text-token="label-sm">Khung giờ đẹp: 21:00 – 23:30</span>
+          <div class="card-body card-body-lg">
+            <div class="card-stack-sm">
+              <h2 class="card-title">Cầu Long Biên</h2>
+              <div class="meta-label-lime">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <polyline points="12 7 12 12 15 15"></polyline>
+                </svg>
+                <span>Khung giờ đẹp: 21:00 – 23:30</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              <p class="card-text">
                 Mẹo tạo dáng: Tựa nhẹ vào lan can sắt hướng nhìn ra sông Hồng, bật flash nhẹ cho vibe retro.
               </p>
             </div>
-            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-end">
-              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleSave(this, &#39;Cầu Long Biên&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-secondary text-secondary font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-[18px] save-icon" aria-hidden="true">bookmark</span>
-                <span data-design-text-token="label-lg" class="save-label">Lưu</span>
+            <footer class="card-footer card-footer-end">
+              <button type="button" class="btn btn-outline-cyan">
+                <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Lưu</span>
               </button>
             </footer>
           </div>
@@ -508,56 +425,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>
   </main>
 
-  <!-- Footer (Shell Parity with Trang chủ) -->
-  <footer class="bg-surface-container-low border-t border-outline-variant">
-    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pb-gutter-xl border-b border-outline-variant/60">
-        <!-- Brand & Intro -->
-        <div class="flex flex-col gap-gutter-md">
-          <a href="index.html" class="inline-flex items-center gap-gutter-xs">
-            <span class="font-display text-title-lg tracking-wider uppercase flex items-center">
-              <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">HAN</span>
-              <svg class="w-5 h-5 mx-0.5 text-tertiary drop-shadow-[0_0_10px_rgba(232,255,90,0.85)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="O">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-              <span data-design-text-token="title-lg" class="neon-text-cyan text-secondary">I</span>
-              <span data-design-text-token="title-lg" class="ml-1.5 neon-text-pink text-primary">AFTER DARK</span>
-            </span>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container section">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo-link">
+            <img src="assets/images/logo.png" alt="HANOI AFTER DARK" class="footer-logo">
           </a>
-          <p class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty" data-design-text-token="body-md">
+          <p class="footer-desc">
             Cẩm nang đi chơi đêm Hà Nội dành riêng cho Gen Z: từ góc check-in triệu tim, quán ăn đêm ngon nhức nách đến tụ điểm chill hết nấc.
           </p>
         </div>
 
-        <!-- Contact -->
-        <div class="flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-md text-secondary uppercase" data-design-text-token="title-md">Liên hệ</h3>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Email: hello@hanoiafterdark.vn</p>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hotline: 024 8888 9999</p>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Địa chỉ: Phố Hàng Trống, Hoàn Kiếm, Hà Nội</p>
+        <div class="footer-col footer-col-tight">
+          <h3 class="footer-heading">Liên hệ</h3>
+          <p class="footer-info">Email: hello@hanoiafterdark.vn</p>
+          <p class="footer-info">Hotline: 024 8888 9999</p>
+          <p class="footer-info">Địa chỉ: Phố Hàng Trống, Hoàn Kiếm, Hà Nội</p>
         </div>
 
-        <!-- Glowing Social Icons -->
-        <div class="flex flex-col gap-gutter-md">
-          <h3 class="font-title text-title-md text-secondary uppercase" data-design-text-token="title-md">Theo dõi tụi mình</h3>
-          <div class="flex items-center gap-gutter-md">
-            <!-- TikTok -->
-            <a href="#top" aria-label="TikTok Hanoi After Dark" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-primary/70 text-primary shadow-[0_0_16px_rgba(255,61,139,0.35)] hover:bg-primary hover:text-on-primary hover:shadow-[0_0_24px_rgba(255,61,139,0.75)] transition-colors duration-state-change">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <div class="footer-col">
+          <h3 class="footer-heading">Theo dõi tụi mình</h3>
+          <div class="social-list">
+            <a href="#top" aria-label="TikTok Hanoi After Dark" class="social-link social-pink">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
               </svg>
             </a>
-            <!-- Instagram -->
-            <a href="#top" aria-label="Instagram Hanoi After Dark" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-secondary/70 text-secondary shadow-[0_0_16px_rgba(54,231,255,0.35)] hover:bg-secondary hover:text-on-secondary hover:shadow-[0_0_24px_rgba(54,231,255,0.75)] transition-colors duration-state-change">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#top" aria-label="Instagram Hanoi After Dark" class="social-link social-cyan">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
             </a>
-            <!-- Facebook -->
-            <a href="#top" aria-label="Facebook Hanoi After Dark" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container border border-tertiary/70 text-tertiary shadow-[0_0_16px_rgba(232,255,90,0.35)] hover:bg-tertiary hover:text-on-tertiary hover:shadow-[0_0_24px_rgba(232,255,90,0.75)] transition-colors duration-state-change">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="#top" aria-label="Facebook Hanoi After Dark" class="social-link social-lime">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
               </svg>
             </a>
@@ -565,93 +469,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant font-body text-body-md">
-        <p data-design-text-token="body-md">© 2026 HANOI AFTER DARK. All rights reserved.</p>
-        <p data-design-text-token="body-md">Made for Hanoi Gen Z Nightlife</p>
+      <div class="footer-bottom">
+        <p>© 2026 HANOI AFTER DARK. All rights reserved.</p>
+        <p>Made for Hanoi Gen Z Nightlife</p>
       </div>
     </div>
   </footer>
-
-  <!-- Interactive Toast Notification -->
-  <div id="toast" role="status" hidden class="fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-full bg-surface-container-highest border border-secondary text-on-surface font-label text-label-lg shadow-[0_0_24px_rgba(54,231,255,0.45)] flex items-center gap-gutter-sm">
-    <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">check_circle</span>
-    <span id="toast-message" data-design-text-token="label-lg"></span>
-  </div>
-
-  <script>
-    let activeArea = 'all';
-    let searchQuery = '';
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = msg;
-      toast.hidden = false;
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.hidden = true;
-      }, 3000);
-    }
-
-    function applyFilters() {
-      const cards = document.querySelectorAll('.checkin-card');
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const areaMatch = activeArea === 'all' || card.dataset.area === activeArea;
-        const textMatch = !searchQuery || card.dataset.name.includes(searchQuery.toLowerCase());
-        if (areaMatch && textMatch) {
-          card.hidden = false;
-          visibleCount++;
-        } else {
-          card.hidden = true;
-        }
-      });
-      const countEl = document.getElementById('result-count');
-      if (countEl) {
-        countEl.textContent = 'Đang hiển thị ' + visibleCount + ' tọa độ';
-      }
-    }
-
-    function filterArea(area, btn) {
-      activeArea = area;
-      document.querySelectorAll('.area-filter-btn').forEach((b) => {
-        b.classList.remove('bg-primary', 'text-on-primary', 'shadow-[0_0_18px_rgba(255,61,139,0.5)]');
-        b.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
-      });
-      btn.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
-      btn.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_0_18px_rgba(255,61,139,0.5)]');
-      applyFilters();
-    }
-
-    function filterBySearch(val) {
-      searchQuery = val.trim();
-      applyFilters();
-    }
-
-    function toggleSave(btn, spotName) {
-      const label = btn.querySelector('.save-label');
-      const icon = btn.querySelector('.save-icon');
-      const saved = btn.dataset.saved === 'true';
-      if (!saved) {
-        btn.dataset.saved = 'true';
-        label.textContent = 'Đã lưu';
-        icon.style.fontVariationSettings = "'FILL' 1";
-        btn.classList.remove('bg-surface-container-high', 'text-secondary', 'border-secondary');
-        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
-        showToast('Đã lưu "' + spotName + '" vào bộ sưu tập check-in!');
-      } else {
-        btn.dataset.saved = 'false';
-        label.textContent = 'Lưu';
-        icon.style.fontVariationSettings = "'FILL' 0";
-        btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
-        btn.classList.add('bg-surface-container-high', 'text-secondary', 'border-secondary');
-      }
-    }
-
-    function openAuthToast() {
-      showToast('Tính năng Đăng nhập / Đăng ký đang sẵn sàng kết nối!');
-    }
-  </script>
-
-
-</body></html>
+</body>
+</html>

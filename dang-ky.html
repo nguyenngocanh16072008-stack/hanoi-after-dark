@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký — HANOI AFTER DARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Unbounded:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Header cố định -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/images/logo.png" alt="HANOI AFTER DARK" class="site-logo">
+      </a>
+
+      <nav aria-label="Điều hướng chính" class="main-nav">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="checkin.html" class="nav-link">Check-in</a>
+        <a href="an-dem.html" class="nav-link">Ăn đêm</a>
+        <a href="chill.html" class="nav-link">Chill</a>
+        <a href="su-kien.html" class="nav-link">Sự kiện</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box">
+          <span class="sr-only">Tìm kiếm địa điểm</span>
+          <svg class="icon icon-md search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" placeholder="Tối nay đi đâu?" class="search-input">
+        </label>
+
+        <a href="dang-nhap.html" class="btn btn-secondary is-active">Đăng nhập / Đăng ký</a>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng cho tablet và điện thoại -->
+    <div class="mobile-nav-strip">
+      <nav aria-label="Điều hướng phụ" class="container mobile-nav-inner">
+        <a href="index.html" class="nav-link">Trang chủ</a>
+        <a href="checkin.html" class="nav-link">Check-in</a>
+        <a href="an-dem.html" class="nav-link">Ăn đêm</a>
+        <a href="chill.html" class="nav-link">Chill</a>
+        <a href="su-kien.html" class="nav-link">Sự kiện</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="auth-section">
+    <!-- Ảnh nền Hà Nội về đêm làm mờ -->
+    <img
+      src="assets/images/hero-home.png"
+      alt="Hà Nội về đêm mờ ảo"
+      class="auth-bg-img"
+    >
+    <div class="auth-bg-overlay"></div>
+    <div class="glow-orb auth-glow-pink"></div>
+    <div class="glow-orb auth-glow-cyan"></div>
+
+    <div class="auth-container">
+      <!-- Liên kết quay về trang chủ -->
+      <div class="auth-back-wrap">
+        <a href="index.html" class="auth-back-link">
+          <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Về trang chủ</span>
+        </a>
+      </div>
+
+      <!-- Khung Đăng ký căn giữa -->
+      <section class="auth-card" aria-label="Đăng ký tài khoản">
+        <div class="auth-brand">
+          <a href="index.html" class="logo-link">
+            <img src="assets/images/logo.png" alt="HANOI AFTER DARK" class="auth-logo">
+          </a>
+          <p class="auth-subtitle">
+            Lưu tọa độ check-in, kèo ăn đêm và lịch sự kiện cuối tuần của riêng bạn.
+          </p>
+        </div>
+
+        <!-- 2 Tab chuyển đổi: Đăng nhập / Đăng ký -->
+        <div class="auth-tabs" role="tablist" aria-label="Chuyển đổi Đăng nhập hoặc Đăng ký">
+          <a href="dang-nhap.html" class="auth-tab">Đăng nhập</a>
+          <span aria-current="page" class="auth-tab is-active">Đăng ký</span>
+        </div>
+
+        <!-- Biểu mẫu Đăng ký -->
+        <form action="#" method="post" class="auth-form">
+          <div class="form-group">
+            <label for="reg-fullname" class="form-label">Họ và tên</label>
+            <input
+              id="reg-fullname"
+              type="text"
+              required
+              placeholder="Nguyễn Minh Anh"
+              class="form-input"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone" class="form-label">Số điện thoại</label>
+            <input
+              id="reg-phone"
+              type="tel"
+              inputmode="numeric"
+              required
+              placeholder="0912 345 678"
+              class="form-input"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email</label>
+            <input
+              id="reg-email"
+              type="email"
+              required
+              placeholder="ban@hanoiafterdark.vn"
+              class="form-input"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Mật khẩu</label>
+            <div class="password-wrap">
+              <input
+                id="reg-password"
+                type="password"
+                required
+                minlength="8"
+                placeholder="Tối thiểu 8 ký tự"
+                class="form-input form-input-password"
+              >
+              <button type="button" aria-label="Hiện hoặc ẩn mật khẩu" class="password-toggle">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password" class="form-label">Xác nhận mật khẩu</label>
+            <div class="password-wrap">
+              <input
+                id="reg-confirm-password"
+                type="password"
+                required
+                minlength="8"
+                placeholder="Nhập lại mật khẩu"
+                class="form-input form-input-password"
+              >
+              <button type="button" aria-label="Hiện hoặc ẩn xác nhận mật khẩu" class="password-toggle">
+                <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-primary-full">
+            Đăng ký tài khoản
+          </button>
+        </form>
+
+        <!-- Đường phân cách -->
+        <div class="auth-divider">
+          <div class="auth-divider-line"></div>
+          <span class="auth-divider-text">Hoặc</span>
+          <div class="auth-divider-line"></div>
+        </div>
+
+        <!-- Nút Đăng ký bằng Google -->
+        <button type="button" class="btn btn-google">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+          </svg>
+          <span>Đăng ký bằng Google</span>
+        </button>
+
+        <p class="auth-switch-text">
+          Đã có tài khoản?
+          <a href="dang-nhap.html" class="auth-switch-link">Đăng nhập ngay</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container section">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo-link">
+            <img src="assets/images/logo.png" alt="HANOI AFTER DARK" class="footer-logo">
+          </a>
+          <p class="footer-desc">
+            Cẩm nang đi chơi đêm Hà Nội dành riêng cho Gen Z: từ góc check-in triệu tim, quán ăn đêm ngon nhức nách đến tụ điểm chill hết nấc.
+          </p>
+        </div>
+
+        <div class="footer-col footer-col-tight">
+          <h3 class="footer-heading">Liên hệ</h3>
+          <p class="footer-info">Email: hello@hanoiafterdark.vn</p>
+          <p class="footer-info">Hotline: 024 8888 9999</p>
+          <p class="footer-info">Địa chỉ: Phố Hàng Trống, Hoàn Kiếm, Hà Nội</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Theo dõi tụi mình</h3>
+          <div class="social-list">
+            <a href="#top" aria-label="TikTok Hanoi After Dark" class="social-link social-pink">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
+              </svg>
+            </a>
+            <a href="#top" aria-label="Instagram Hanoi After Dark" class="social-link social-cyan">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#top" aria-label="Facebook Hanoi After Dark" class="social-link social-lime">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 HANOI AFTER DARK. All rights reserved.</p>
+        <p>Made for Hanoi Gen Z Nightlife</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
